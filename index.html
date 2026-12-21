@@ -26,18 +26,8 @@
     <div class="intro-footer">Made with care · Christmas 2026</div>
   </main>
 
-  <!-- VIDEO : reste sur la même page -->
-  <section class="video-screen" id="videoScreen" aria-label="Ouverture du cadeau" aria-hidden="true">
-    <div class="video-aura"></div>
-    <video id="giftVideo" playsinline controls preload="metadata">
-      <source src="cadeau.mp4" type="video/mp4">
-      Ton navigateur ne peut pas lire cette vidéo.
-    </video>
-    <p class="video-caption">Et ce n'est que le début…</p>
-    <p class="error" id="videoError">Impossible de trouver cadeau.mp4. Vérifie que la vidéo est dans le même dossier que index.html.</p>
-    <button class="gold-button enter-button" id="enterSite" type="button">Découvrir mon cadeau&nbsp; →</button>
-    <button class="skip-video" id="skipVideo" type="button"> Passer la vidéo →</button>
-  </section>
+  <!-- Transition blanche entre l’ouverture du coffret et le site -->
+  <div class="white-transition" id="whiteTransition" aria-hidden="true"></div>
 
   <!-- SITE PRINCIPAL : affiché après le clic sur le bouton de fin -->
   <div class="main-site" id="mainSite" aria-hidden="true">
@@ -97,13 +87,11 @@
           </div>
 
           <div class="story-copy">
-            <p class="story-opening">Il y a bientôt deux ans, on a commencé à discuter un peu par hasard. Au départ, quelques échanges, des conversations autour de nos jeux préférés, de nos découvertes du moment et de tout un tas de sujets qui n'avaient parfois absolument rien à voir les uns avec les autres.</p>
-            <p>Et puis, assez rapidement, les discussions ont pris leur propre rythme. Mario, Zelda et Pokémon, les recommandations de jeux, les musiques qu'on se partage, les restaurants qu'il faudrait absolument tester et cette fameuse liste de choses à faire qui a fini par devenir Les aventures de Nawel et Théo.</p>
-            <p>Au fil du temps, j'ai appris à découvrir tes petites habitudes : ton enthousiasme quand tu découvres quelque chose qui te plaît, ta curiosité, ton goût pour les nouvelles expériences, tes petites passions, tes avis bien affirmés et cette façon bien à toi de raconter les choses.</p>
-            <p>J'ai aussi découvert quelqu'un avec qui on peut parler de presque tout. Des sujets légers aux discussions plus profondes, des petites galères du quotidien aux projets qu'on aimerait réaliser. Et entre tout ça, il y a eu des repas, des sorties, des découvertes et des souvenirs qu'on n'avait pas forcément prévus au programme.</p>
-            <p>Ce que j'aime dans cette histoire, c'est justement qu'elle ne ressemble pas à quelque chose qu'on aurait planifié. Elle s'est construite naturellement, à travers toutes ces petites conversations, ces attentions et ces moments partagés qui, mis bout à bout, finissent par représenter beaucoup.</p>
-            <p>Alors, quand je regarde le chemin parcouru, je me dis que je suis vraiment content que nos routes se soient croisées. Et si je devais retenir une chose, ce serait probablement celle-ci : certaines des plus jolies aventures commencent simplement par un message.</p>
-            <p class="story-signoff">Et la nôtre a encore beaucoup de chapitres à écrire. ♡</p>
+                        <p class="story-opening">Il y a bientôt deux ans, on a commencé à discuter un peu par hasard. Quelques échanges autour des jeux, de la musique, de nos découvertes du moment… et très vite, des conversations qui partaient dans tous les sens.</p>
+            <p>Il y a eu les débats sur Mario, Zelda et Pokémon, les restaurants à tester, notre fameuse liste <em>Les aventures de Nawel et Théo</em>, les vocaux interminables dignes d’un podcast et ces petites expressions en anglais qui s’invitent au milieu de nos phrases.</p>
+            <p>Au fil du temps, il y a surtout eu des sorties, des découvertes, des fous rires, des discussions sérieuses et plein de petites anecdotes qui méritaient bien de ne pas être oubliées.</p>
+            <p>Alors, à travers cette petite collection, j’avais simplement envie de rassembler quelques-uns de ces souvenirs et de te dire que je suis content que nos chemins se soient croisés.</p>
+            <p class="story-signoff">Merci pour tous ces bons moments. ♡</p>
           </div>
 
           <div class="story-collage story-collage-right">
@@ -299,7 +287,7 @@
             <div class="voice-player-content">
               <span class="voice-title">Un petit message pour Nawel</span>
               <audio controls preload="metadata">
-                <source src="vocal-nawel.WAV" type="audio/mpeg">
+                <source src="vocal-nawel.WAV" type="audio/wav">
                 Ton navigateur ne prend pas en charge la lecture audio.
               </audio>
             </div>

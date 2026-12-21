@@ -1,9 +1,6 @@
 const intro = document.getElementById('intro');
 const openGift = document.getElementById('openGift');
-const videoScreen = document.getElementById('videoScreen');
-const giftVideo = document.getElementById('giftVideo');
-const enterSite = document.getElementById('enterSite');
-const videoError = document.getElementById('videoError');
+const whiteTransition = document.getElementById('whiteTransition');
 const mainSite = document.getElementById('mainSite');
 const menuToggle = document.getElementById('menuToggle');
 const navigation = document.getElementById('navigation');
@@ -13,53 +10,29 @@ let giftStarted = false;
 openGift.addEventListener('click', () => {
   if (giftStarted) return;
   giftStarted = true;
+
+  // Le coffret s’ouvre et effectue un léger zoom avant.
   intro.classList.add('opening');
 
-  // Le couvercle et le ruban commencent à s'ouvrir avant la révélation vidéo.
+  // Le blanc recouvre progressivement l’écran à la fin de l’animation.
   window.setTimeout(() => {
-    videoScreen.classList.add('active');
-    videoScreen.setAttribute('aria-hidden', 'false');
+    whiteTransition.classList.add('active');
+    whiteTransition.setAttribute('aria-hidden', 'false');
 
-    // play() est appelé à la suite du geste utilisateur. Si le navigateur
-    // bloque la lecture, les contrôles du lecteur permettent de démarrer manuellement.
-    const playPromise = giftVideo.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => videoError.classList.add('visible'));
-    }
-  }, 360);
+    // Le site est révélé sous le voile blanc, qui disparaît ensuite en fondu.
+    window.setTimeout(() => {
+      intro.classList.add('finished');
+      mainSite.classList.add('visible');
+      mainSite.setAttribute('aria-hidden', 'false');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      requestAnimationFrame(() => {
+        whiteTransition.classList.remove('active');
+        whiteTransition.setAttribute('aria-hidden', 'true');
+      });
+    }, 460);
+  }, 620);
 });
-
-giftVideo.addEventListener('error', () => videoError.classList.add('visible'));
-
-// Le bouton de révélation du site apparaît après la fin de la vidéo.
-giftVideo.addEventListener('ended', () => {
-  enterSite.classList.add('visible');
-});
-
-// Pour permettre de continuer même si Nawel arrête la vidéo avant la fin,
-// le bouton apparaît aussi dès qu'elle a commencé à être lue.
-giftVideo.addEventListener('play', () => {
-  // On ne l'affiche pas tout de suite : la révélation est prévue à la fin.
-});
-
-const skipVideo = document.getElementById('skipVideo');
-
-function showMainSite() {
-  giftVideo.pause();
-  videoScreen.classList.remove('active');
-  videoScreen.setAttribute('aria-hidden', 'true');
-
-  intro.classList.add('finished');
-
-  mainSite.classList.add('visible');
-  mainSite.setAttribute('aria-hidden', 'false');
-
-  document.body.style.overflow = '';
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-enterSite.addEventListener('click', showMainSite);
-skipVideo.addEventListener('click', showMainSite);
 
 // Menu mobile : ouverture / fermeture au toucher.
 menuToggle.addEventListener('click', () => {
