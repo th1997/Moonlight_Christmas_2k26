@@ -42,19 +42,24 @@ giftVideo.addEventListener('play', () => {
   // On ne l'affiche pas tout de suite : la révélation est prévue à la fin.
 });
 
-enterSite.addEventListener('click', () => {
+const skipVideo = document.getElementById('skipVideo');
+
+function showMainSite() {
   giftVideo.pause();
   videoScreen.classList.remove('active');
   videoScreen.setAttribute('aria-hidden', 'true');
 
-  // Le coffret et l'écran d'introduction disparaissent complètement.
   intro.classList.add('finished');
 
   mainSite.classList.add('visible');
   mainSite.setAttribute('aria-hidden', 'false');
+
   document.body.style.overflow = '';
   window.scrollTo({ top: 0, behavior: 'instant' });
-});
+}
+
+enterSite.addEventListener('click', showMainSite);
+skipVideo.addEventListener('click', showMainSite);
 
 // Menu mobile : ouverture / fermeture au toucher.
 menuToggle.addEventListener('click', () => {

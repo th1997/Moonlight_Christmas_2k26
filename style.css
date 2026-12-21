@@ -630,3 +630,24 @@ body > .memory-lightbox .lightbox-next{right:10px;z-index:5}
   .voice-player-icon { width: 39px; height: 39px; flex-basis: 39px; }
   .voice-title { font-size: 13px; }
 }
+/* Bouton pour passer l'introduction vidéo */
+.skip-video {
+  position: absolute;
+  top: max(24px, env(safe-area-inset-top));
+  right: 24px;
+  z-index: 3;
+  padding: 11px 17px;
+  border: 1px solid #c9a66b80;
+  border-radius: 30px;
+  background: #451722b8;
+  color: #f5eddf;
+  font: 10px Arial, sans-serif;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.skip-video:hover {
+  background: #c9a66b;
+  color: #451722;
+}
