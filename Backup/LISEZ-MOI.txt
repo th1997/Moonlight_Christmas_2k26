@@ -1,0 +1,12 @@
+PROJET NAWEL — VERSION SANS COFFRET APRÈS LA VIDÉO
+
+Parcours :
+1. Nawel clique sur « Ouvrir mon cadeau ».
+2. Le coffret s'ouvre et la vidéo apparaît.
+3. À la fin de la vidéo, elle clique sur « Découvrir mon cadeau ».
+4. L'écran d'introduction et le coffret sont retirés de l'affichage.
+5. Le site classique apparaît directement avec sa barre de navigation.
+
+Fichiers : index.html, style.css, script.js.
+Ajoute cadeau.mp4 dans ce même dossier.
+Les textes et emplacements photos restent à personnaliser.

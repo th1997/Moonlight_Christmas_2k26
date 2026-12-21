@@ -1,0 +1,11 @@
+AJOUT DU MESSAGE VOCAL — DERNIER CHAPITRE
+
+Le lecteur audio apparaît juste après « Joyeux Noël, Nawel ».
+
+Pour ajouter ton enregistrement :
+1. Enregistre ton vocal au format MP3.
+2. Nomme le fichier exactement : vocal-nawel.mp3
+3. Place-le dans le même dossier que index.html, style.css et script.js.
+
+Le lecteur est déjà prêt ; script.js n'a pas besoin d'être modifié.
+Conserve aussi les photos et vidéos du site dans ce dossier.
